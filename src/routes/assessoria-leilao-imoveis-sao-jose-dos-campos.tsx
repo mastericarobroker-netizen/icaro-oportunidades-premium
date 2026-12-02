@@ -406,6 +406,17 @@ function AuctionAdvisoryPage() {
             >
               Leilões judiciais: vale a pena para o primeiro investimento?
             </a>
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs text-muted-foreground">
+              <a href="/imoveis-caixa-sao-jose-dos-campos" className="border-b border-border pb-1 hover:border-gold hover:text-foreground">
+                Conheça imóveis Caixa
+              </a>
+              <a href="/imoveis-para-renda-sao-jose-dos-campos" className="border-b border-border pb-1 hover:border-gold hover:text-foreground">
+                Veja imóveis para renda
+              </a>
+              <a href="/imoveis-para-revenda-sao-jose-dos-campos" className="border-b border-border pb-1 hover:border-gold hover:text-foreground">
+                Avalie a compra para revenda
+              </a>
+            </div>
           </div>
         </section>
 
@@ -432,13 +443,20 @@ function AuctionAdvisoryPage() {
       </main>
 
       <footer className="border-t border-border bg-foreground py-8 text-background">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 text-xs text-background/65 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 text-xs text-background/65 sm:grid-cols-[auto_1fr_auto] sm:items-center lg:px-10">
           <a href="/" className="font-display text-lg text-background">
             Ícaro Imóveis
           </a>
-          <a href="/blog/leiloes-judiciais-primeiro-investimento" className="hover:text-gold-soft">
-            Artigo relacionado sobre leilões
-          </a>
+          <div>
+            <p className="mb-2 text-[9px] uppercase tracking-[0.2em] text-gold-soft">Oportunidades</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <a href="/imoveis-caixa-sao-jose-dos-campos" className="hover:text-gold-soft">Caixa</a>
+              <a href="/assessoria-leilao-imoveis-sao-jose-dos-campos" className="hover:text-gold-soft">Leilão</a>
+              <a href="/imoveis-para-renda-sao-jose-dos-campos" className="hover:text-gold-soft">Renda</a>
+              <a href="/imoveis-para-revenda-sao-jose-dos-campos" className="hover:text-gold-soft">Revenda</a>
+              <a href="/blog/leiloes-judiciais-primeiro-investimento" className="hover:text-gold-soft">Artigo sobre leilões</a>
+            </div>
+          </div>
           <span>CRECI/SP 324595-F · Vale do Paraíba</span>
         </div>
       </footer>

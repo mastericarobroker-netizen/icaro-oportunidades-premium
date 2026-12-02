@@ -108,10 +108,17 @@ const nav = [
   { label: "Sobre", href: "#sobre" },
   { label: "Imóveis", href: "https://imoveis.icaroimoveis.com.br" },
   { label: "Simulação", href: "https://calc.icaroimoveis.com.br" },
-  { label: "Leilão", href: "/assessoria-leilao-imoveis-sao-jose-dos-campos" },
+  { label: "Oportunidades", href: "#oportunidades" },
   { label: "Vídeos", href: "#beneficios" },
   { label: "Blog", href: "/blog" },
   { label: "Contato", href: "#contato" },
+];
+
+const opportunityLinks = [
+  { label: "Caixa", href: "/imoveis-caixa-sao-jose-dos-campos" },
+  { label: "Leilão", href: "/assessoria-leilao-imoveis-sao-jose-dos-campos" },
+  { label: "Renda", href: "/imoveis-para-renda-sao-jose-dos-campos" },
+  { label: "Revenda", href: "/imoveis-para-revenda-sao-jose-dos-campos" },
 ];
 
 const categories = [
@@ -185,15 +192,34 @@ function Header() {
             <span className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">Imóveis</span>
           </a>
           <nav className="hidden items-center gap-8 lg:flex">
-            {nav.map((n) => (
-              <a
-                key={n.href}
-                href={n.href}
-                className="text-sm uppercase tracking-[0.18em] text-graphite transition-colors hover:text-foreground"
-              >
-                {n.label}
-              </a>
-            ))}
+            {nav.map((n) =>
+              n.label === "Oportunidades" ? (
+                <details key={n.href} className="group relative">
+                  <summary className="cursor-pointer list-none text-sm uppercase tracking-[0.18em] text-graphite transition-colors hover:text-foreground">
+                    Oportunidades
+                  </summary>
+                  <div className="absolute left-0 top-full z-50 mt-3 min-w-48 border border-border bg-background p-2 shadow-xl">
+                    {opportunityLinks.map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        className="block px-4 py-3 text-xs uppercase tracking-[0.14em] text-graphite hover:bg-secondary hover:text-foreground"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              ) : (
+                <a
+                  key={n.href}
+                  href={n.href}
+                  className="text-sm uppercase tracking-[0.18em] text-graphite transition-colors hover:text-foreground"
+                >
+                  {n.label}
+                </a>
+              ),
+            )}
           </nav>
           <div className="hidden lg:block">
             <a
@@ -212,16 +238,36 @@ function Header() {
         {open && (
           <div className="border-t border-border bg-background lg:hidden">
             <nav className="flex flex-col gap-1 px-6 py-4">
-              {nav.map((n) => (
-                <a
-                  key={n.href}
-                  href={n.href}
-                  onClick={() => setOpen(false)}
-                  className="border-b border-border py-3 text-sm text-graphite"
-                >
-                  {n.label}
-                </a>
-              ))}
+              {nav.map((n) =>
+                n.label === "Oportunidades" ? (
+                  <div key={n.href} className="border-b border-border py-3">
+                    <a href={n.href} onClick={() => setOpen(false)} className="text-sm font-medium text-foreground">
+                      Oportunidades
+                    </a>
+                    <div className="mt-2 grid grid-cols-2 gap-x-4">
+                      {opportunityLinks.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="py-2 text-sm text-graphite"
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    key={n.href}
+                    href={n.href}
+                    onClick={() => setOpen(false)}
+                    className="border-b border-border py-3 text-sm text-graphite"
+                  >
+                    {n.label}
+                  </a>
+                ),
+              )}
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
@@ -722,10 +768,10 @@ function OpportunityTeaser() {
 
 function Opportunities() {
   const items = [
-    { icon: Building2, title: "Imóveis Caixa", text: "Acesso a imóveis com condições especiais e descontos da Caixa Econômica." },
-    { icon: Gavel, title: "Leilões Imobiliários", text: "Análise e seleção de imóveis em leilão com alto potencial." },
-    { icon: Banknote, title: "Imóveis para Renda", text: "Ativos selecionados para rentabilidade mensal consistente." },
-    { icon: Repeat, title: "Imóveis para Revenda", text: "Oportunidades de curto prazo com margem de valorização." },
+    { icon: Building2, title: "Imóveis Caixa", text: "Acesso a imóveis com condições especiais e descontos da Caixa Econômica.", href: "/imoveis-caixa-sao-jose-dos-campos", cta: "Conheça imóveis Caixa" },
+    { icon: Gavel, title: "Leilões Imobiliários", text: "Análise e seleção de imóveis em leilão com alto potencial.", href: "/assessoria-leilao-imoveis-sao-jose-dos-campos", cta: "Conheça a assessoria" },
+    { icon: Banknote, title: "Imóveis para Renda", text: "Ativos selecionados para rentabilidade mensal consistente.", href: "/imoveis-para-renda-sao-jose-dos-campos", cta: "Conheça imóveis para renda" },
+    { icon: Repeat, title: "Imóveis para Revenda", text: "Oportunidades de curto prazo com margem de valorização.", href: "/imoveis-para-revenda-sao-jose-dos-campos", cta: "Conheça compra para revenda" },
   ];
   return (
     <section id="oportunidades" className="relative overflow-hidden bg-foreground py-28 text-background lg:py-36">
@@ -757,14 +803,12 @@ function Opportunities() {
               </div>
               <h3 className="mt-10 text-xl">{it.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-background/75">{it.text}</p>
-              {it.title === "Leilões Imobiliários" && (
-                <a
-                  href="/assessoria-leilao-imoveis-sao-jose-dos-campos"
-                  className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-gold-soft underline underline-offset-4 hover:text-background"
-                >
-                  Conheça a assessoria <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              )}
+              <a
+                href={it.href}
+                className="mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-gold-soft underline underline-offset-4 hover:text-background"
+              >
+                {it.cta} <ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </motion.div>
           ))}
         </div>
@@ -1018,7 +1062,7 @@ const Field = ({
 function Footer() {
   return (
     <footer className="border-t border-border bg-foreground py-16 text-background">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-10">
         <div>
           <div className="flex items-baseline gap-2">
             <span className="font-display text-2xl">Ícaro</span>
@@ -1036,10 +1080,24 @@ function Footer() {
             Navegação
           </h2>
           <ul className="mt-4 space-y-2 text-sm text-background/75">
-            {nav.map((n) => (
+            {nav.filter((n) => n.label !== "Oportunidades").map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="hover:text-gold-soft">
                   {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-[11px] uppercase tracking-[0.28em] text-gold-soft">
+            Oportunidades
+          </h2>
+          <ul className="mt-4 space-y-2 text-sm text-background/75">
+            {opportunityLinks.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="hover:text-gold-soft">
+                  {item.label}
                 </a>
               </li>
             ))}

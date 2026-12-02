@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssessoriaLeilaoImoveisSaoJoseDosCamposRouteImport } from './routes/assessoria-leilao-imoveis-sao-jose-dos-campos'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ImoveisCaixaSaoJoseDosCamposRouteImport } from './routes/imoveis-caixa-sao-jose-dos-campos'
+import { Route as ImoveisParaRendaSaoJoseDosCamposRouteImport } from './routes/imoveis-para-renda-sao-jose-dos-campos'
+import { Route as ImoveisParaRevendaSaoJoseDosCamposRouteImport } from './routes/imoveis-para-revenda-sao-jose-dos-campos'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
@@ -31,6 +34,24 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImoveisCaixaSaoJoseDosCamposRoute =
+  ImoveisCaixaSaoJoseDosCamposRouteImport.update({
+    id: '/imoveis-caixa-sao-jose-dos-campos',
+    path: '/imoveis-caixa-sao-jose-dos-campos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ImoveisParaRendaSaoJoseDosCamposRoute =
+  ImoveisParaRendaSaoJoseDosCamposRouteImport.update({
+    id: '/imoveis-para-renda-sao-jose-dos-campos',
+    path: '/imoveis-para-renda-sao-jose-dos-campos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ImoveisParaRevendaSaoJoseDosCamposRoute =
+  ImoveisParaRevendaSaoJoseDosCamposRouteImport.update({
+    id: '/imoveis-para-revenda-sao-jose-dos-campos',
+    path: '/imoveis-para-revenda-sao-jose-dos-campos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -46,6 +67,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assessoria-leilao-imoveis-sao-jose-dos-campos': typeof AssessoriaLeilaoImoveisSaoJoseDosCamposRoute
   '/auth': typeof AuthRoute
+  '/imoveis-caixa-sao-jose-dos-campos': typeof ImoveisCaixaSaoJoseDosCamposRoute
+  '/imoveis-para-renda-sao-jose-dos-campos': typeof ImoveisParaRendaSaoJoseDosCamposRoute
+  '/imoveis-para-revenda-sao-jose-dos-campos': typeof ImoveisParaRevendaSaoJoseDosCamposRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -53,6 +77,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assessoria-leilao-imoveis-sao-jose-dos-campos': typeof AssessoriaLeilaoImoveisSaoJoseDosCamposRoute
   '/auth': typeof AuthRoute
+  '/imoveis-caixa-sao-jose-dos-campos': typeof ImoveisCaixaSaoJoseDosCamposRoute
+  '/imoveis-para-renda-sao-jose-dos-campos': typeof ImoveisParaRendaSaoJoseDosCamposRoute
+  '/imoveis-para-revenda-sao-jose-dos-campos': typeof ImoveisParaRevendaSaoJoseDosCamposRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
 }
@@ -61,6 +88,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/assessoria-leilao-imoveis-sao-jose-dos-campos': typeof AssessoriaLeilaoImoveisSaoJoseDosCamposRoute
   '/auth': typeof AuthRoute
+  '/imoveis-caixa-sao-jose-dos-campos': typeof ImoveisCaixaSaoJoseDosCamposRoute
+  '/imoveis-para-renda-sao-jose-dos-campos': typeof ImoveisParaRendaSaoJoseDosCamposRoute
+  '/imoveis-para-revenda-sao-jose-dos-campos': typeof ImoveisParaRevendaSaoJoseDosCamposRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
 }
@@ -70,6 +100,9 @@ export interface FileRouteTypes {
     | '/'
     | '/assessoria-leilao-imoveis-sao-jose-dos-campos'
     | '/auth'
+    | '/imoveis-caixa-sao-jose-dos-campos'
+    | '/imoveis-para-renda-sao-jose-dos-campos'
+    | '/imoveis-para-revenda-sao-jose-dos-campos'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
@@ -77,6 +110,9 @@ export interface FileRouteTypes {
     | '/'
     | '/assessoria-leilao-imoveis-sao-jose-dos-campos'
     | '/auth'
+    | '/imoveis-caixa-sao-jose-dos-campos'
+    | '/imoveis-para-renda-sao-jose-dos-campos'
+    | '/imoveis-para-revenda-sao-jose-dos-campos'
     | '/blog/$slug'
     | '/blog'
   id:
@@ -84,6 +120,9 @@ export interface FileRouteTypes {
     | '/'
     | '/assessoria-leilao-imoveis-sao-jose-dos-campos'
     | '/auth'
+    | '/imoveis-caixa-sao-jose-dos-campos'
+    | '/imoveis-para-renda-sao-jose-dos-campos'
+    | '/imoveis-para-revenda-sao-jose-dos-campos'
     | '/blog/$slug'
     | '/blog/'
   fileRoutesById: FileRoutesById
@@ -92,6 +131,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssessoriaLeilaoImoveisSaoJoseDosCamposRoute: typeof AssessoriaLeilaoImoveisSaoJoseDosCamposRoute
   AuthRoute: typeof AuthRoute
+  ImoveisCaixaSaoJoseDosCamposRoute: typeof ImoveisCaixaSaoJoseDosCamposRoute
+  ImoveisParaRendaSaoJoseDosCamposRoute: typeof ImoveisParaRendaSaoJoseDosCamposRoute
+  ImoveisParaRevendaSaoJoseDosCamposRoute: typeof ImoveisParaRevendaSaoJoseDosCamposRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -119,6 +161,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/imoveis-caixa-sao-jose-dos-campos': {
+      id: '/imoveis-caixa-sao-jose-dos-campos'
+      path: '/imoveis-caixa-sao-jose-dos-campos'
+      fullPath: '/imoveis-caixa-sao-jose-dos-campos'
+      preLoaderRoute: typeof ImoveisCaixaSaoJoseDosCamposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imoveis-para-renda-sao-jose-dos-campos': {
+      id: '/imoveis-para-renda-sao-jose-dos-campos'
+      path: '/imoveis-para-renda-sao-jose-dos-campos'
+      fullPath: '/imoveis-para-renda-sao-jose-dos-campos'
+      preLoaderRoute: typeof ImoveisParaRendaSaoJoseDosCamposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imoveis-para-revenda-sao-jose-dos-campos': {
+      id: '/imoveis-para-revenda-sao-jose-dos-campos'
+      path: '/imoveis-para-revenda-sao-jose-dos-campos'
+      fullPath: '/imoveis-para-revenda-sao-jose-dos-campos'
+      preLoaderRoute: typeof ImoveisParaRevendaSaoJoseDosCamposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -141,6 +204,10 @@ const rootRouteChildren: RootRouteChildren = {
   AssessoriaLeilaoImoveisSaoJoseDosCamposRoute:
     AssessoriaLeilaoImoveisSaoJoseDosCamposRoute,
   AuthRoute: AuthRoute,
+  ImoveisCaixaSaoJoseDosCamposRoute: ImoveisCaixaSaoJoseDosCamposRoute,
+  ImoveisParaRendaSaoJoseDosCamposRoute: ImoveisParaRendaSaoJoseDosCamposRoute,
+  ImoveisParaRevendaSaoJoseDosCamposRoute:
+    ImoveisParaRevendaSaoJoseDosCamposRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
 }
