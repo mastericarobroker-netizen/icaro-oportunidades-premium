@@ -570,7 +570,7 @@ function CaixaPropertiesPage() {
               Experiência e atendimento
             </p>
             <h2 className="mt-5 font-display text-3xl leading-tight sm:text-4xl">
-              Sobre o corretor
+              Sobre o Corretor
             </h2>
             <p className="mt-6 text-base leading-8 text-muted-foreground">
               Sou Ícaro, corretor de imóveis há 10 anos (CRECI/SP 324595-F). Ao longo da minha
