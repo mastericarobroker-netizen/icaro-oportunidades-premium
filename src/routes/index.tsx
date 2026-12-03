@@ -178,7 +178,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-50">
       <div className="border-b border-border bg-foreground text-background text-[10px] uppercase tracking-[0.28em]">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 lg:px-10">
+        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 lg:px-10">
           <span>Curadoria de oportunidades Caixa e leilões · Vale do Paraíba</span>
           <span className="hidden items-center gap-2 text-background/80 sm:flex">
             Resposta em até 24h
@@ -186,12 +186,12 @@ function Header() {
         </div>
       </div>
       <div className={`border-b border-border bg-background/95 transition-all duration-500 ${scrolled ? "backdrop-blur-xl shadow-sm" : ""}`}>
-        <div className="mx-auto grid h-20 max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 px-6 lg:px-10">
+        <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 px-6 lg:px-10">
           <a href="#inicio" className="group flex shrink-0 items-baseline gap-3 whitespace-nowrap">
             <span className="font-display text-3xl tracking-tight text-foreground">Ícaro</span>
             <span className="text-[10px] uppercase tracking-[0.32em] text-muted-foreground">Imóveis</span>
           </a>
-          <nav className="hidden min-w-0 items-center justify-center gap-5 whitespace-nowrap xl:flex 2xl:gap-7">
+          <nav className="hidden min-w-0 items-center justify-center gap-5 whitespace-nowrap 2xl:flex 2xl:gap-7">
             {nav.map((n) =>
               n.label === "Oportunidades" ? (
                 <details key={n.href} className="group relative">
@@ -221,7 +221,7 @@ function Header() {
               ),
             )}
           </nav>
-          <div className="hidden shrink-0 pl-2 xl:block">
+          <div className="hidden shrink-0 pl-2 2xl:block">
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -231,12 +231,12 @@ function Header() {
               Falar com Especialista
             </a>
           </div>
-          <button aria-label="Abrir menu" className="xl:hidden" onClick={() => setOpen((v) => !v)}>
+          <button aria-label="Abrir menu" className="2xl:hidden" onClick={() => setOpen((v) => !v)}>
             {open ? <X className="h-5 w-5 text-foreground" /> : <Menu className="h-5 w-5 text-foreground" />}
           </button>
         </div>
         {open && (
-          <div className="border-t border-border bg-background xl:hidden">
+          <div className="border-t border-border bg-background 2xl:hidden">
             <nav className="flex flex-col gap-1 px-6 py-4">
               {nav.map((n) =>
                 n.label === "Oportunidades" ? (
